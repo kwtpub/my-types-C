@@ -9,8 +9,8 @@ int main(void)
     bigFixedInt a = (bigFixedInt){1, 12, 340, 3};  // 12.340
     bigFixedInt b = (bigFixedInt){1, 3, 200, 3};   // 3.200
 
-    bigFixedInt sum  = bigfixedint_add(&a, &b);
-    bigFixedInt diff = bigfixedint_sub(&a, &b);
+    bigFixedInt sum  = bigfixedint_add(a, b);
+    bigFixedInt diff = bigfixedint_sub(a, b);
     bigFixedInt prod = bigfixedint_mul(a, b);
     bigFixedInt quot = bigfixedint_div(a, b);
     bigFixedInt pow2 = bigfixedint_pow(a, 2);

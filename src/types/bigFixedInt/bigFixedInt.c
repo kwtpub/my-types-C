@@ -3,31 +3,31 @@
 #include "untils/bigFixedInt_unils.h"
 
 
-bigFixedInt bigfixedint_add(bigFixedInt *a, bigFixedInt *b) {
-    normalize(a, b);
+bigFixedInt bigfixedint_add(bigFixedInt a, bigFixedInt b) {
+    normalize(&a, &b);
 
-    unsigned long long A = to_int(a);
-    unsigned long long B = to_int(b);
+    unsigned long long A = to_int(&a);
+    unsigned long long B = to_int(&b);
 
     unsigned long long result;
+    int sign = a.sign;
 
-    if (a->sign == b->sign) {
+    if (a.sign == b.sign) {
         result = A + B;
-        return from_int(result, a->accurancy, a->sign);
+        sign = a.sign;
     } else {
         if (A >= B) {
             result = A - B;
         } else {
             result = B - A;
-            a->sign = b->sign;
+            sign = b.sign;
         }
-
-        return from_int(result, a->accurancy, a->sign);
     }
+    return from_int(result, a.accurancy, sign);
 };
 
-bigFixedInt bigfixedint_sub(bigFixedInt *a, bigFixedInt *b) {
-    b->sign *= -1;
+bigFixedInt bigfixedint_sub(bigFixedInt a, bigFixedInt b) {
+    b.sign *= -1;
     return bigfixedint_add(a, b);
 }
 

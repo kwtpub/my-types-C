@@ -7,8 +7,8 @@ typedef struct {
   int accurancy;
 } bigFixedInt;
 
-bigFixedInt bigfixedint_add(bigFixedInt* a, bigFixedInt* b); // сложение 
-bigFixedInt bigfixedint_sub(bigFixedInt* a, bigFixedInt* b); // вычитание 
+bigFixedInt bigfixedint_add(bigFixedInt a, bigFixedInt b); // сложение 
+bigFixedInt bigfixedint_sub(bigFixedInt a, bigFixedInt b); // вычитание 
 bigFixedInt bigfixedint_mul(bigFixedInt a, bigFixedInt b); // умножение 
 bigFixedInt bigfixedint_pow(bigFixedInt a, int b); // возведение в степень
 bigFixedInt bigfixedint_div(bigFixedInt a, bigFixedInt b); // деление
